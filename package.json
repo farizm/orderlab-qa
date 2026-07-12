@@ -1,5 +1,5 @@
 {
-  "name": "orderlab-playwright-automation",
+  "name": "orderlab-qa",
   "version": "0.1.0",
   "private": true,
   "description": "Public SDET automation framework for OrderLab Demo",

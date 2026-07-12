@@ -75,7 +75,7 @@ Use a random value. Do not reuse a personal password or real production secret.
 2. Add the token to GitHub Actions Secrets:
 
    ```bash
-   gh secret set TEST_RESET_TOKEN --repo farizm/orderlab-playwright-automation
+   gh secret set TEST_RESET_TOKEN --repo farizm/orderlab-qa
    ```
 
 3. Run:
