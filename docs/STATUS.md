@@ -67,7 +67,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
 - `npm run typecheck` passed locally on 2026-06-25.
 - Pushed commit `898cf17` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28179730738`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28179730738`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed with reset coverage enabled.
@@ -91,7 +91,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
   dependency upgrade task.
 - Pushed commit `f592d1e` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28181526145`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28181526145`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed.
@@ -109,7 +109,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
 - `npm run test:ui` passed locally with 10 passed on 2026-06-25.
 - Pushed commit `1d0eb4b` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28182368442`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28182368442`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed.
@@ -127,7 +127,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
 - Targeted checkout tests passed locally with 2 passed on 2026-06-25.
 - Pushed commit `71391e7` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28194101322`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28194101322`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed.
@@ -151,7 +151,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
   second-customer credentials.
 - Pushed commit `3ac4a86` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28194880490`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28194880490`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed with the cross-user test skipped until second-customer
@@ -167,7 +167,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
   The cross-user authorization test now runs for real.
 - Pushed commit `f696f7e` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28198070751`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28198070751`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed with cross-user authorization coverage enabled.
@@ -182,7 +182,7 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
   documentation changes.
 - Pushed commit `4256a31` to `main`.
 - GitHub Actions run passed on 2026-06-25:
-  `https://github.com/farizm/orderlab-playwright-automation/actions/runs/28198408807`
+  `https://github.com/farizm/orderlab-qa/actions/runs/28198408807`
   - TypeScript typecheck passed.
   - Smoke tests passed.
   - API tests passed.

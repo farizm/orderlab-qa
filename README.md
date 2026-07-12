@@ -1,19 +1,31 @@
-# OrderLab Playwright Automation Framework
+# OrderLab QA Automation Framework
 
-[![Playwright CI](https://github.com/farizm/orderlab-playwright-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/farizm/orderlab-playwright-automation/actions/workflows/playwright.yml)
+<p align="center">
+  <img src="./docs/assets/upwork-cover.png" alt="Playwright QA Automation Framework for web applications" width="900">
+</p>
 
-Public SDET / QA Automation framework for the
-[OrderLab Demo](https://orderlab-playwright-target.lovable.app) application.
+[![Playwright CI](https://github.com/farizm/orderlab-qa/actions/workflows/playwright.yml/badge.svg)](https://github.com/farizm/orderlab-qa/actions/workflows/playwright.yml)
 
-This automation framework validates the most critical OrderLab ordering and
-admin workflows through UI, API, accessibility, and CI-based checks. It helps
-reduce manual regression effort, catch release risks earlier, and provide clear
-failure evidence when a workflow breaks.
+Production-style QA automation framework for the
+[OrderLab Demo](https://orderlab-playwright-target.lovable.app) web application.
+It protects critical customer and admin journeys through browser, API,
+accessibility, and CI-based checks.
 
-Repository: <https://github.com/farizm/orderlab-playwright-automation>
-CI workflow: <https://github.com/farizm/orderlab-playwright-automation/actions/workflows/playwright.yml>
-Latest verified green run:
-<https://github.com/farizm/orderlab-playwright-automation/actions/runs/28198408807>
+## What this demonstrates
+
+- UI automation for login, product discovery, cart, checkout, and admin order management.
+- API coverage for order creation, authorization, contracts, and negative cases.
+- Reusable Page Objects, fixtures, API clients, test-data factories, reports, screenshots, and traces.
+- A GitHub Actions quality gate split into typecheck, smoke, API, and UI jobs.
+
+## Evidence and portfolio material
+
+- [Verified green CI run](https://github.com/farizm/orderlab-qa/actions/runs/28389780658) with six downloadable test artifacts.
+- [Client-facing case study](./docs/UPWORK_CASE_STUDY.md) describing the problem, coverage, deliverables, and scope.
+- [Coverage map](./docs/assets/upwork-coverage-map.png) prepared for a portfolio gallery.
+
+Repository: <https://github.com/farizm/orderlab-qa>
+CI workflow: <https://github.com/farizm/orderlab-qa/actions/workflows/playwright.yml>
 
 Architecture notes: [ARCHITECTURE.md](./ARCHITECTURE.md)  
 Test strategy: [TEST_STRATEGY.md](./TEST_STRATEGY.md)  
@@ -28,11 +40,11 @@ Lovable reset implementation guide:
 
 ## CI evidence
 
-![GitHub Actions green run](./docs/assets/github-actions-green-run.png)
+![GitHub Actions green run](./docs/assets/github-actions-current-run.png)
 
-The latest verified run shows the full pipeline passing from a clean GitHub
+The verified green run shows the full pipeline passing from a clean GitHub
 Actions environment: TypeScript typecheck, smoke tests, API tests, UI tests, and
-artifact upload.
+artifact upload. The screenshot and run link both point to this repository.
 
 ## Business value
 
@@ -61,7 +73,7 @@ customer impact, or investigation cost.
 3. Open `tests/ui/checkout.spec.ts` for the main customer order flow.
 4. Open `tests/api/orders.spec.ts` for backend validation, auth, and negative
    cases.
-5. Open the latest GitHub Actions run to confirm the suite runs from CI and
+5. Open the verified GitHub Actions run to confirm the suite runs from CI and
    publishes reports.
 6. Open `docs/PROJECT_FULL_DOCUMENTATION.md` for the full implementation
    history and architecture explanation.
@@ -113,8 +125,8 @@ customer data, payment processing, or production business logic.
 
 ## Current test coverage
 
-This is a focused v0.1 automation suite. The goal is not maximum test count; the
-goal is stable coverage of the highest-value customer, admin, API, and test data
+This is a focused automation framework. The goal is not maximum test count; the
+goal is stable coverage of the highest-value customer, admin, API, and test-data
 risks.
 
 ### UI scenarios
@@ -141,7 +153,7 @@ risks.
 | API contracts | Validate product and order response shape | API responses keep expected fields and data types | `tests/api/*.spec.ts` |
 | Orders API | Reject order creation without auth | Protected order endpoint requires bearer token | `tests/api/orders.spec.ts` |
 | Orders API | Admin reads a customer order | Admin role has expected cross-role visibility | `tests/api/orders.spec.ts` |
-| Orders API | Reject cross-customer order reads | Customer data remains isolated between accounts | `tests/api/orders.spec.ts` |
+| Orders API | Reject cross-customer order reads when a second demo account is configured | Customer data remains isolated between accounts | `tests/api/orders.spec.ts` |
 | Orders API | Reject unauthenticated or invalid-token order reads | Protected order reads enforce bearer authentication | `tests/api/orders.spec.ts` |
 | Orders API | Return not found for unknown order | Missing valid order IDs are handled clearly | `tests/api/orders.spec.ts` |
 | Orders API | Reject unknown product ID | Invalid order payloads do not create orders | `tests/api/orders.spec.ts` |
@@ -314,8 +326,8 @@ private credentials for this demo application.
 
 ## Known limitations and next improvements
 
-This repository is intentionally scoped as a focused v0.1 automation framework.
-The next improvements would be:
+This repository is intentionally scoped as a focused automation framework. The
+next improvements would be:
 
 - keep monitoring reset-based runs for stability as more tests use seeded data;
 - expand negative API checks for forbidden cross-user access;
