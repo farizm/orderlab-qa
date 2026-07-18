@@ -21,9 +21,11 @@ a time.
 - Lightweight axe-core accessibility smoke checks.
 - Playwright upgraded to patched version `1.61.1` with matching CI Docker image.
 
-## Active improvement path
+## Completed maturity path
 
 ### 1. Project source of truth
+
+Status: completed.
 
 Goal: make project guidance self-contained and not dependent on chat history.
 
@@ -38,6 +40,8 @@ Acceptance criteria:
 
 ### 2. CI reviewer summary
 
+Status: completed.
+
 Goal: make GitHub Actions easier to review like a professional SDET project.
 
 Acceptance criteria:
@@ -49,11 +53,13 @@ Acceptance criteria:
 
 ### 3. Demo app reset endpoint
 
+Status: completed.
+
 Goal: turn the documented reset contract into a working app capability.
 
 Acceptance criteria:
 
-- Demo app exposes `POST /api/test/reset`.
+- Demo app exposes `POST /api/public/test/reset`.
 - Endpoint requires `x-test-token`.
 - Endpoint resets demo orders and re-seeds products idempotently.
 - Local and CI API reset tests run without skipping when reset variables are
@@ -62,6 +68,8 @@ Acceptance criteria:
   secrets.
 
 ### 4. Senior-level reliability evidence
+
+Status: completed.
 
 Goal: show that the framework is not just written, but operated.
 
@@ -74,6 +82,8 @@ Acceptance criteria:
 
 ### 5. Dependency security upgrade
 
+Status: completed.
+
 Goal: keep the automation runtime current enough for public technical review.
 
 Acceptance criteria:
@@ -82,11 +92,25 @@ Acceptance criteria:
 - CI Docker image matches the Playwright package version.
 - `npm run typecheck`, `npm run test:a11y`, `npm run test:api`, and CI pass.
 
-Status: completed for Playwright `1.61.1`.
+Completed for Playwright `1.61.1`.
+
+## Current next improvement
+
+### Customer order-history depth
+
+Goal: strengthen the existing order workflow without redesigning the framework.
+
+Acceptance criteria:
+
+- create a fresh order through existing helpers;
+- verify the order ID, status, and total in customer order history;
+- avoid assertions against old shared order data;
+- keep current Page Objects and fixture patterns;
+- pass typecheck, focused tests, and GitHub Actions.
 
 ## Parking lot
 
-Do not start these until the active path above is done:
+Consider these only when they protect a clear project risk:
 
 - Allure reporting;
 - multi-browser CI;

@@ -1,7 +1,7 @@
 # Test Data Reset Contract
 
-This document defines the proposed test-only reset endpoint for the OrderLab
-demo app.
+This document defines the implemented test-only reset endpoint for the OrderLab
+demo app and the contract enforced by the automation suite.
 
 The endpoint is not a production business feature. It exists only to make
 automated tests deterministic and easy to explain.
@@ -9,10 +9,10 @@ automated tests deterministic and easy to explain.
 ## Endpoint
 
 ```text
-POST /api/test/reset
+POST /api/public/test/reset
 ```
 
-Suggested base URL:
+Deployed base URL:
 
 ```text
 https://orderlab-playwright-target.lovable.app/api/public
@@ -64,23 +64,24 @@ The exact counts may vary. The response shape should remain stable.
 
 ## Automation coverage
 
-The automation repo already contains opt-in tests in:
+The automation repo contains reset contract tests in:
 
 ```text
 tests/api/test-data.spec.ts
 ```
 
-These tests run only when both variables are provided:
+These tests run when both variables are provided:
 
 ```env
 TEST_API_BASE_URL
 TEST_RESET_TOKEN
 ```
 
-This keeps the current public CI green while documenting and enforcing the next
-testability contract once the demo app endpoint exists.
+Both variables are configured in GitHub Actions, so the valid-token and
+missing-token checks run in CI. Local runs skip these two checks when the
+test-only token is intentionally unavailable.
 
-## Lovable implementation prompt
+## Implementation prompt retained for reference
 
 Use this prompt in Lovable:
 

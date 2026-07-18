@@ -1,24 +1,25 @@
 # Lovable Reset Endpoint Implementation
 
-This is the next application-side task for making the automation framework more
-deterministic.
+This records the completed application-side work that makes the automation
+framework more deterministic.
 
-The automation repo already contains opt-in tests for this endpoint:
+The automation repo contains contract tests for this endpoint:
 
 ```text
 tests/api/test-data.spec.ts
 ```
 
-Those tests are skipped until both environment variables exist:
+Those tests run in CI because both environment variables are configured. They
+remain conditional for local runs without the test-only token:
 
 ```env
 TEST_API_BASE_URL=https://orderlab-playwright-target.lovable.app/api/public
 TEST_RESET_TOKEN=<test-only-token>
 ```
 
-## What to do in Lovable
+## Implemented contract
 
-Open the OrderLab Lovable project and paste this prompt:
+The deployed endpoint was specified with the following prompt:
 
 ```text
 Add a test-only API endpoint POST /api/test/reset.
@@ -55,7 +56,7 @@ Testability:
 
 ## Lovable environment variable
 
-Add this environment variable in Lovable:
+The Lovable project requires this environment variable:
 
 ```text
 TEST_RESET_TOKEN=<generate-a-random-test-token>
@@ -63,22 +64,25 @@ TEST_RESET_TOKEN=<generate-a-random-test-token>
 
 Use a random value. Do not reuse a personal password or real production secret.
 
-## After Lovable deploys
+## Automation configuration
 
-1. Add the same token locally in `.env`:
+The same token can be configured in these two places:
+
+1. Local `.env` for authorized local verification:
 
    ```env
    TEST_API_BASE_URL=https://orderlab-playwright-target.lovable.app/api/public
    TEST_RESET_TOKEN=<same-token>
    ```
 
-2. Add the token to GitHub Actions Secrets:
+2. GitHub Actions Secrets for public CI verification. This is configured in the
+   repository:
 
    ```bash
    gh secret set TEST_RESET_TOKEN --repo farizm/orderlab-qa
    ```
 
-3. Run:
+The API suite verifies the completed integration with:
 
    ```bash
    npm run test:api

@@ -41,7 +41,7 @@ useful to both developers and stakeholders.
 
 ## Verification
 
-The public [verified CI run](https://github.com/farizm/orderlab-qa/actions/runs/28389780658)
+The public [latest verified CI run](https://github.com/farizm/orderlab-qa/actions/runs/29176158639)
 completed successfully with TypeScript typecheck, smoke, API, and UI jobs. It
 also publishes separate Playwright reports and test-result artifacts.
 
@@ -50,8 +50,7 @@ also publishes separate Playwright reports and test-result artifacts.
 This is a focused web-application automation project. It does not claim
 performance testing, vulnerability testing, real payment testing, a full
 cross-browser matrix, or a complete manual accessibility audit. Cross-customer
-authorization coverage runs when the second configured demo account is
-available.
+authorization is covered with a second demo account configured in CI.
 
 ## Portfolio gallery order
 

@@ -20,7 +20,7 @@ accessibility, and CI-based checks.
 
 ## Evidence and portfolio material
 
-- [Verified green CI run](https://github.com/farizm/orderlab-qa/actions/runs/28389780658) with six downloadable test artifacts.
+- [Latest verified green CI run](https://github.com/farizm/orderlab-qa/actions/runs/29176158639) with six downloadable test artifacts.
 - [Client-facing case study](./docs/UPWORK_CASE_STUDY.md) describing the problem, coverage, deliverables, and scope.
 - [Coverage map](./docs/assets/upwork-coverage-map.png) prepared for a portfolio gallery.
 
@@ -65,20 +65,6 @@ hurt the business most if they broke:
 The suite is intentionally focused. It does not try to automate every possible
 click. It covers the release risks that would create the most manual retesting,
 customer impact, or investigation cost.
-
-## How to review this repo in 3 minutes
-
-1. Start with the business value section above to understand the risk focus.
-2. Open the coverage matrix below to see which product areas are protected.
-3. Open `tests/ui/checkout.spec.ts` for the main customer order flow.
-4. Open `tests/api/orders.spec.ts` for backend validation, auth, and negative
-   cases.
-5. Open the verified GitHub Actions run to confirm the suite runs from CI and
-   publishes reports.
-6. Open `docs/PROJECT_FULL_DOCUMENTATION.md` for the full implementation
-   history and architecture explanation.
-7. Open `RELEASE_CHECKLIST.md` to see how the framework supports release
-   decisions.
 
 ## Engineering decisions
 
@@ -153,7 +139,7 @@ risks.
 | API contracts | Validate product and order response shape | API responses keep expected fields and data types | `tests/api/*.spec.ts` |
 | Orders API | Reject order creation without auth | Protected order endpoint requires bearer token | `tests/api/orders.spec.ts` |
 | Orders API | Admin reads a customer order | Admin role has expected cross-role visibility | `tests/api/orders.spec.ts` |
-| Orders API | Reject cross-customer order reads when a second demo account is configured | Customer data remains isolated between accounts | `tests/api/orders.spec.ts` |
+| Orders API | Reject cross-customer order reads | Customer data remains isolated between configured demo accounts | `tests/api/orders.spec.ts` |
 | Orders API | Reject unauthenticated or invalid-token order reads | Protected order reads enforce bearer authentication | `tests/api/orders.spec.ts` |
 | Orders API | Return not found for unknown order | Missing valid order IDs are handled clearly | `tests/api/orders.spec.ts` |
 | Orders API | Reject unknown product ID | Invalid order payloads do not create orders | `tests/api/orders.spec.ts` |
@@ -168,7 +154,7 @@ risks.
 | Product catalog | Search and category filter | Product list and seed data validation | Uses stable product names as fixtures |
 | Cart | Add item and verify cart state | Not directly covered | Cart is browser-local state |
 | Checkout | Customer checkout confirmation and required-field validation | Order creation validates server-side pricing and bad product IDs | Dynamic address avoids duplicate-looking data |
-| Order history | Confirmation reads order ID and status | Read created order by ID with customer/admin authorization checks | Cross-customer read test is opt-in until a second demo customer is configured |
+| Order history | Confirmation reads order ID and status | Read created order by ID with customer/admin and cross-customer authorization checks | Second-customer credentials are configured in CI and optional for local runs |
 | Admin orders | Admin updates status and verifies persistence | Admin can read customer orders by ID | API admin status update tests are planned |
 | Accessibility | Login and products pages checked with axe-core | Not applicable | Transient toast notifications are excluded from page-level scans |
 
@@ -330,7 +316,7 @@ This repository is intentionally scoped as a focused automation framework. The
 next improvements would be:
 
 - keep monitoring reset-based runs for stability as more tests use seeded data;
-- expand negative API checks for forbidden cross-user access;
+- add API coverage for admin order-status updates if the public endpoint supports it;
 - keep `ARCHITECTURE.md` and `docs/DECISIONS.md` updated as the framework
   evolves;
 - expand order history assertions without making tests depend on old shared

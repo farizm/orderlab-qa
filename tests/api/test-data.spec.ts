@@ -7,7 +7,7 @@ import {
 test.describe('test data reset contract @regression', () => {
   test.skip(
     !getTestDataResetConfig(),
-    'Test reset endpoint is optional until the demo app exposes /api/test/reset',
+    'Test reset checks require TEST_API_BASE_URL and TEST_RESET_TOKEN',
   );
 
   test('resets seeded demo data with a test token', async ({ request }) => {
