@@ -23,11 +23,7 @@ test('admin updates a created order status @smoke', async ({
 
   await checkoutPage.submitOrder(checkoutDetails.name, checkoutDetails.address);
 
-  const orderId = (await ordersPage.orderNumber.textContent())?.trim();
-
-  if (!orderId) {
-    throw new Error('Order confirmation did not include an order ID');
-  }
+  const orderId = await ordersPage.confirmedOrderId();
 
   const adminOrdersPage = new AdminOrdersPage(adminPage);
 

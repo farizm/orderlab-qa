@@ -8,7 +8,7 @@ import {
 } from '../support/testData';
 import { createCheckoutDetails } from '../support/testDataFactory';
 
-test('completes checkout and shows order confirmation @smoke', async ({
+test('completes checkout and shows the created order in history @smoke', async ({
   customerPage,
 }) => {
   const productsPage = new ProductsPage(customerPage);
@@ -25,6 +25,17 @@ test('completes checkout and shows order confirmation @smoke', async ({
   await expect(customerPage).toHaveURL(/\/orders(\?.*)?$/);
   await expect(ordersPage.orderNumber).toBeVisible();
   await expect(ordersPage.orderStatus).toContainText(orderStatuses.pending);
+
+  const orderId = await ordersPage.confirmedOrderId();
+
+  await expect(ordersPage.orderRow(orderId)).toBeVisible();
+  await expect(ordersPage.historyOrderNumber(orderId)).toHaveText(orderId);
+  await expect(ordersPage.historyOrderStatus(orderId)).toHaveText(
+    orderStatuses.pending,
+  );
+  await expect(ordersPage.historyOrderSubtotal(orderId)).toHaveText(
+    `$${products.classicBurger.price.toFixed(2)}`,
+  );
 });
 
 test('shows validation errors for empty checkout fields @regression', async ({

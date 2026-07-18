@@ -67,6 +67,7 @@ Good Page Object methods in this project describe behavior, for example:
 - `filterByCategory(category)`
 - `addProductToCart(productName)`
 - `submitOrder(name, address)`
+- `orderRow(orderId)`
 - `updateStatus(orderId, status)`
 
 ## Fixtures
@@ -117,6 +118,7 @@ UI tests cover the browser flows that a real user would perform:
 - product search and filtering;
 - cart behavior;
 - checkout validation and submission;
+- customer order-history persistence;
 - admin order status update;
 - accessibility smoke checks on high-value pages.
 
@@ -223,7 +225,6 @@ later.
 
 The next useful improvements are:
 
-- broader customer order-history assertions using freshly created data;
 - API coverage for admin order-status updates if the public endpoint supports
   it;
 - scheduled or multi-browser CI only when the extra execution cost protects a

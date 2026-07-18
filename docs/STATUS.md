@@ -7,17 +7,27 @@ current Playwright architecture and green CI.
 
 ## Active task
 
-Add focused customer order-history assertions using freshly created order data.
+Assess public API support for admin order-status updates before adding the next
+focused API scenario.
 
 ## Acceptance criteria
 
-- Reuse the current Page Objects, fixtures, API clients, and data factories.
-- Verify a created order's ID, status, and total in customer order history.
-- Avoid dependencies on old shared order data.
+- Confirm the endpoint and authorization contract before changing test code.
+- Reuse the current API client, auth helper, and order factory patterns.
+- Verify status persistence only against a freshly created order.
 - Keep TypeScript typecheck, focused tests, and GitHub Actions green.
 
 ## Latest evidence
 
+- Customer order-history coverage added on 2026-07-18:
+  - checkout captures the newly created `orderId`;
+  - the matching history row is verified by ID, pending status, and subtotal;
+  - `OrdersPage` owns the row-level locators and confirmed-ID extraction;
+  - the admin UI test reuses the same confirmed-ID helper.
+- `npm run typecheck` passed locally on 2026-07-18.
+- Focused checkout tests passed locally with 2 passed on 2026-07-18.
+- Full local Playwright suite passed on 2026-07-18 with 21 passed and 3
+  expected skips for optional local secrets.
 - Documentation reconciled with the implemented framework on 2026-07-17:
   - README and case study now link to the latest verified green CI run;
   - architecture and test strategy describe the deployed reset endpoint;
@@ -210,10 +220,10 @@ Add focused customer order-history assertions using freshly created order data.
 
 ## Focused time
 
-- Current session: restored the local folder to the latest GitHub `main`,
-  reconciled current-state documentation, and verified the test inventory and
-  latest public CI evidence.
+- Current session: merged the documentation consistency PR after green CI,
+  added customer order-history assertions using fresh order data, and verified
+  typecheck plus focused checkout tests.
 
 ## Recommended next implementation
 
-Implement the customer order-history depth described in the active task above.
+Assess the admin status-update API contract described in the active task above.
