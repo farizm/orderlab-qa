@@ -51,4 +51,24 @@ export class OrdersApi {
         : undefined,
     });
   }
+
+  async updateOrderStatus(
+    orderId: string,
+    status: string,
+    token?: string,
+  ): Promise<APIResponse> {
+    return this.request.patch(
+      `${this.apiBaseUrl}/orders/${orderId}/status`,
+      {
+        headers: token
+          ? {
+              Authorization: `Bearer ${token}`,
+            }
+          : undefined,
+        data: {
+          status,
+        },
+      },
+    );
+  }
 }

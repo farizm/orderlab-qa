@@ -7,10 +7,10 @@ current Playwright architecture and green CI.
 
 ## Active task
 
-Assess public API support for admin order-status updates before adding the next
-focused API scenario.
+No implementation task is currently active. Admin order-status API coverage was
+completed and verified on 2026-07-18.
 
-## Acceptance criteria
+## Completed acceptance criteria
 
 - Confirm the endpoint and authorization contract before changing test code.
 - Reuse the current API client, auth helper, and order factory patterns.
@@ -19,6 +19,19 @@ focused API scenario.
 
 ## Latest evidence
 
+- Admin order-status API coverage added on 2026-07-18:
+  - Lovable now exposes admin-only
+    `PATCH /api/public/orders/:id/status`;
+  - the API test creates a fresh order, updates it with an admin token, and
+    verifies the persisted status through the existing order read endpoint;
+  - customer status updates return `403`;
+  - unsupported statuses return `400`;
+  - CORS preflight allows `PATCH`, `Content-Type`, and `Authorization`.
+- `npm run typecheck` passed locally on 2026-07-18.
+- Full API suite passed locally with 14 passed and 3 expected skips on
+  2026-07-18.
+- Full Playwright suite passed locally with 24 passed and 3 expected skips on
+  2026-07-18.
 - Customer order-history coverage added on 2026-07-18:
   - checkout captures the newly created `orderId`;
   - the matching history row is verified by ID, pending status, and subtotal;
@@ -220,10 +233,11 @@ focused API scenario.
 
 ## Focused time
 
-- Current session: merged the documentation consistency PR after green CI,
-  added customer order-history assertions using fresh order data, and verified
-  typecheck plus focused checkout tests.
+- Current session: added and published the admin-only status API, extended the
+  existing API client and specs, and verified typecheck plus the full local
+  Playwright suite.
 
 ## Recommended next implementation
 
-Assess the admin status-update API contract described in the active task above.
+Select the next OrderLab improvement only after this change is green in GitHub
+Actions; no additional framework redesign is currently required.

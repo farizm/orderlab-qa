@@ -60,6 +60,8 @@ API tests cover backend behavior directly and faster than the UI:
 - order creation;
 - reading an order by ID;
 - admin visibility into customer orders;
+- admin order-status updates, persistence, role authorization, and status
+  validation;
 - product and order response contract checks;
 - auth, malformed payload, invalid-token, and invalid-data negative cases.
 - customer data isolation across accounts.

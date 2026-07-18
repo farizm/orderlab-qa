@@ -140,6 +140,8 @@ risks.
 | API contracts | Validate product and order response shape | API responses keep expected fields and data types | `tests/api/*.spec.ts` |
 | Orders API | Reject order creation without auth | Protected order endpoint requires bearer token | `tests/api/orders.spec.ts` |
 | Orders API | Admin reads a customer order | Admin role has expected cross-role visibility | `tests/api/orders.spec.ts` |
+| Orders API | Admin updates order status and reads it back | Role authorization, status validation, and persistence work together | `tests/api/orders.spec.ts` |
+| Orders API | Reject customer status updates and unsupported statuses | Status mutation remains admin-only and constrained to supported values | `tests/api/orders.spec.ts` |
 | Orders API | Reject cross-customer order reads | Customer data remains isolated between configured demo accounts | `tests/api/orders.spec.ts` |
 | Orders API | Reject unauthenticated or invalid-token order reads | Protected order reads enforce bearer authentication | `tests/api/orders.spec.ts` |
 | Orders API | Return not found for unknown order | Missing valid order IDs are handled clearly | `tests/api/orders.spec.ts` |
@@ -156,7 +158,7 @@ risks.
 | Cart | Add item and verify cart state | Not directly covered | Cart is browser-local state |
 | Checkout | Customer checkout confirmation and required-field validation | Order creation validates server-side pricing and bad product IDs | Dynamic address avoids duplicate-looking data |
 | Order history | Freshly created order is verified by ID, status, and subtotal | Read created order by ID with customer/admin and cross-customer authorization checks | Assertions use the current test's order instead of old shared history |
-| Admin orders | Admin updates status and verifies persistence | Admin can read customer orders by ID | API admin status update tests are planned |
+| Admin orders | Admin updates status and verifies persistence | Admin updates a fresh customer order by API, reads it back, and negative role/status cases are validated | UI and API both verify persisted status changes |
 | Accessibility | Login and products pages checked with axe-core | Not applicable | Transient toast notifications are excluded from page-level scans |
 
 ## Project structure
@@ -317,7 +319,7 @@ This repository is intentionally scoped as a focused automation framework. The
 next improvements would be:
 
 - keep monitoring reset-based runs for stability as more tests use seeded data;
-- assess and add API coverage for admin order-status updates if the public
-  endpoint supports it;
+- keep admin status-transition coverage aligned with the demo app contract as
+  supported statuses evolve;
 - keep `ARCHITECTURE.md` and `docs/DECISIONS.md` updated as the framework
   evolves;

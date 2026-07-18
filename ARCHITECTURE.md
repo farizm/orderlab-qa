@@ -127,6 +127,7 @@ API tests cover backend behavior more directly:
 - product catalog response;
 - order creation;
 - reading a created order;
+- admin order-status updates with persistence and authorization checks;
 - negative cases for missing authentication, unknown orders, and invalid product
   IDs.
 - authorization checks for admin access to customer orders and invalid bearer
@@ -225,8 +226,7 @@ later.
 
 The next useful improvements are:
 
-- API coverage for admin order-status updates if the public endpoint supports
-  it;
+- keep status-transition test data aligned with the public API contract;
 - scheduled or multi-browser CI only when the extra execution cost protects a
   clear release risk;
 - continued alignment of architecture, decision, and status docs with the
