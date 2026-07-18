@@ -20,6 +20,8 @@ a time.
 - Opt-in test data reset contract and tests.
 - Lightweight axe-core accessibility smoke checks.
 - Playwright upgraded to patched version `1.61.1` with matching CI Docker image.
+- Admin-only public order-status API plus focused Playwright API coverage for
+  persistence, role authorization, and invalid statuses.
 
 ## Completed maturity path
 
@@ -94,7 +96,7 @@ Acceptance criteria:
 
 Completed for Playwright `1.61.1`.
 
-## Current next improvement
+## Latest completed improvement
 
 ### Customer order-history depth
 
@@ -110,17 +112,19 @@ Acceptance criteria:
 - keep current Page Objects and fixture patterns;
 - pass typecheck, focused tests, and GitHub Actions.
 
-### Next candidate: admin status API coverage
+### Admin status API coverage
 
-Goal: determine whether the public API supports admin order-status updates and
-add a focused contract test only if that endpoint exists.
+Status: completed on 2026-07-18.
+
+Goal: add a narrow public admin order-status contract and verify it through the
+existing API automation architecture.
 
 Acceptance criteria:
 
 - confirm the public endpoint and authorization behavior before editing tests;
 - create a fresh order through existing API helpers;
 - update status with an admin token and verify persistence;
-- document an honest limitation if the public endpoint does not exist;
+- reject customer status updates and unsupported status values;
 - keep the current API client and contract patterns.
 
 ## Parking lot

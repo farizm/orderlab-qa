@@ -14,7 +14,7 @@ import {
   unitPrice,
 } from '../support/orders';
 import { createOrderItem, invalidOrderPayloads } from '../support/testDataFactory';
-import { invalidIds, products } from '../support/testData';
+import { invalidIds, orderStatuses, products } from '../support/testData';
 
 test('creates an order through the API @smoke', async ({ request }) => {
   const token = await getCustomerAccessToken();
@@ -63,6 +63,74 @@ test('allows an admin to read a customer order by ID @regression', async ({
 
   expectOrderContract(fetchedOrder);
   expect(fetchedOrder.id).toBe(createdOrder.id);
+});
+
+test('allows an admin to update an order status and persists the change @regression', async ({
+  request,
+}) => {
+  const ordersApi = new OrdersApi(request);
+  const customerToken = await getCustomerAccessToken();
+  const adminToken = await getAdminAccessToken();
+  const createdOrder = await createClassicBurgerOrder(request, customerToken);
+  const updateResponse = await ordersApi.updateOrderStatus(
+    createdOrder.id,
+    orderStatuses.preparing,
+    adminToken,
+  );
+
+  expect(updateResponse.status()).toBe(200);
+
+  const updatedOrder = (await updateResponse.json()) as Pick<
+    OrderResponse,
+    'id' | 'status'
+  >;
+
+  expect(updatedOrder).toEqual({
+    id: createdOrder.id,
+    status: orderStatuses.preparing,
+  });
+
+  const readResponse = await ordersApi.getOrderById(
+    createdOrder.id,
+    customerToken,
+  );
+
+  expect(readResponse.status()).toBe(200);
+
+  const persistedOrder = (await readResponse.json()) as OrderResponse;
+
+  expectOrderContract(persistedOrder);
+  expect(persistedOrder.id).toBe(createdOrder.id);
+  expect(persistedOrder.status).toBe(orderStatuses.preparing);
+});
+
+test('rejects a customer updating an order status @regression', async ({
+  request,
+}) => {
+  const ordersApi = new OrdersApi(request);
+  const customerToken = await getCustomerAccessToken();
+  const createdOrder = await createClassicBurgerOrder(request, customerToken);
+  const response = await ordersApi.updateOrderStatus(
+    createdOrder.id,
+    orderStatuses.preparing,
+    customerToken,
+  );
+
+  expect(response.status()).toBe(403);
+});
+
+test('rejects an unsupported order status @regression', async ({ request }) => {
+  const ordersApi = new OrdersApi(request);
+  const customerToken = await getCustomerAccessToken();
+  const adminToken = await getAdminAccessToken();
+  const createdOrder = await createClassicBurgerOrder(request, customerToken);
+  const response = await ordersApi.updateOrderStatus(
+    createdOrder.id,
+    'Delivered',
+    adminToken,
+  );
+
+  expect(response.status()).toBe(400);
 });
 
 test('rejects reading another customer order by ID @regression', async ({

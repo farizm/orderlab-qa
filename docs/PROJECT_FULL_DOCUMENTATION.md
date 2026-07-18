@@ -1074,8 +1074,8 @@ npm run report
 
 Логичные следующие шаги:
 
-1. Добавить API-проверку admin status update, если публичный endpoint это
-   поддерживает.
+1. Поддерживать API-проверки admin status update в соответствии с публичным
+   контрактом допустимых статусов.
 2. Рассматривать scheduled или multi-browser CI только при понятном риске,
    который они покрывают.
 3. Поддерживать README, architecture, status и CI evidence в актуальном
