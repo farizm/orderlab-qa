@@ -2,24 +2,38 @@
 
 ## Active milestone
 
-Mature the repository from strong `v0.1` automation proof toward a more
-professional SDET framework.
+Strengthen OrderLab's existing order-management coverage while preserving the
+current Playwright architecture and green CI.
 
 ## Active task
 
-Add a release checklist that connects test coverage to merge/deploy decisions.
+Add focused customer order-history assertions using freshly created order data.
 
 ## Acceptance criteria
 
-- Add `RELEASE_CHECKLIST.md`.
-- Cover local checks, CI gates, reset checks, artifact review, merge/deploy
-  decision criteria, and escalation notes.
-- Link the checklist from README.
-- Update debugging guidance where it was outdated.
-- Run a small verification command.
+- Reuse the current Page Objects, fixtures, API clients, and data factories.
+- Verify a created order's ID, status, and total in customer order history.
+- Avoid dependencies on old shared order data.
+- Keep TypeScript typecheck, focused tests, and GitHub Actions green.
 
 ## Latest evidence
 
+- Documentation reconciled with the implemented framework on 2026-07-17:
+  - README and case study now link to the latest verified green CI run;
+  - architecture and test strategy describe the deployed reset endpoint;
+  - roadmap no longer lists completed work as active;
+  - portfolio review instructions were removed from README.
+- Latest verified GitHub Actions run passed:
+  `https://github.com/farizm/orderlab-qa/actions/runs/29176158639`
+  - TypeScript typecheck passed.
+  - Smoke tests passed.
+  - API tests passed.
+  - UI tests passed.
+  - Six Playwright report/failure artifacts were published.
+- Playwright currently lists 24 tests across 9 files.
+- Full local Playwright run completed on 2026-07-17 with 21 passed and 3
+  expected skips. The skipped cross-customer and reset checks require optional
+  local secrets that are configured in GitHub Actions for CI.
 - Source-of-truth docs restored:
   - `docs/PROJECT.md`
   - `docs/ROADMAP.md`
@@ -196,12 +210,10 @@ Add a release checklist that connects test coverage to merge/deploy decisions.
 
 ## Focused time
 
-- Current session: source-of-truth documentation recovery and CI reviewer
-  summary completed; reset endpoint handoff, CI variable wiring, and local API
-  reset verification completed; GitHub Actions verified green; README
-  engineering decisions section added; accessibility smoke coverage added.
+- Current session: restored the local folder to the latest GitHub `main`,
+  reconciled current-state documentation, and verified the test inventory and
+  latest public CI evidence.
 
-## Next task
+## Recommended next implementation
 
-Choose the next maturity improvement after release governance is now documented
-and verified in CI.
+Implement the customer order-history depth described in the active task above.

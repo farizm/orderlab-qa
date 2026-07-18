@@ -196,7 +196,7 @@ Decision log.
 Тут фиксируются важные engineering decisions:
 
 - почему API tests не зависят от UI login;
-- почему reset endpoint opt-in/test-only;
+- почему reset endpoint начинался как opt-in/test-only и затем был включён в CI;
 - почему CI job summaries добавлены;
 - почему accessibility smoke checks лёгкие;
 - почему Playwright обновлён.
@@ -1059,7 +1059,7 @@ npm run report
 - применять Page Object Model;
 - использовать fixtures;
 - работать с test data;
-- проектировать reset/seed mechanism;
+- внедрять и поддерживать reset/seed mechanism;
 - работать с bearer auth;
 - писать negative tests;
 - делать lightweight contract checks;
@@ -1074,12 +1074,14 @@ npm run report
 
 Логичные следующие шаги:
 
-1. Документировать non-blocking GitHub Actions annotation в `DEBUGGING.md`.
-2. Добавить forbidden cross-user API test, если будет второй customer account.
-3. Добавить release checklist для изменений framework.
-4. Добавить более явный order history coverage.
-5. Добавить scheduled CI только если это действительно нужно.
-6. Добавить Allure только если HTML report перестанет хватать.
+1. Добавить более явный customer order history coverage на свежих данных.
+2. Добавить API-проверку admin status update, если публичный endpoint это
+   поддерживает.
+3. Рассматривать scheduled или multi-browser CI только при понятном риске,
+   который они покрывают.
+4. Поддерживать README, architecture, status и CI evidence в актуальном
+   состоянии.
+5. Добавить Allure только если HTML report перестанет хватать.
 
 ## 20. Короткое объяснение для новичка
 

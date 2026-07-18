@@ -183,3 +183,23 @@ Trade-off:
 - The test requires a second demo account and additional CI secrets, but it
   turns an important access-control expectation into an executable regression
   check.
+
+## 2026-07-17 — Treat reset as an active CI contract
+
+Decision:
+
+- Document the deployed `POST /api/public/test/reset` endpoint as an active
+  testability contract.
+- Keep reset checks conditional for local runs without the token, while running
+  them with GitHub Actions Secrets in CI.
+
+Reason:
+
+- The endpoint and both reset contract tests are now implemented and verified,
+  so describing them as future or merely proposed work is misleading.
+
+Trade-off:
+
+- The reset endpoint remains test-only and token-protected. It is appropriate
+  for this shared demo environment and is not presented as a production data
+  management design.

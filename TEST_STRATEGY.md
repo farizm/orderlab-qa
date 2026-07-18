@@ -92,12 +92,13 @@ Test data is simple and predictable:
 - shared constants live in `tests/support/testData.ts`.
 - factories in `tests/support/testDataFactory.ts` create reusable order payloads
   and checkout details.
-- an opt-in reset contract exists for `POST /api/test/reset` once the demo app
-  exposes it.
+- a token-protected reset contract is exercised at
+  `POST /api/public/test/reset` in CI and remains optional for local runs
+  without the test token.
 
-Cleanup strategy for v0.1 is isolation-based: tests create unique data and do
-not depend on old orders. The next application-level improvement would be a
-reset/cleanup endpoint so every test run starts from a fully known state.
+Cleanup combines isolation and an explicit reset contract: scenario tests create
+unique data and do not depend on old orders, while reset tests verify that the
+demo environment can clear orders and restore its seeded catalog.
 
 ## Locator strategy
 
