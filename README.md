@@ -13,7 +13,8 @@ accessibility, and CI-based checks.
 
 ## What this demonstrates
 
-- UI automation for login, product discovery, cart, checkout, and admin order management.
+- UI automation for login, product discovery, cart, checkout, customer order
+  history, and admin order management.
 - API coverage for order creation, authorization, contracts, and negative cases.
 - Reusable Page Objects, fixtures, API clients, test-data factories, reports, screenshots, and traces.
 - A GitHub Actions quality gate split into typecheck, smoke, API, and UI jobs.
@@ -124,7 +125,7 @@ risks.
 | Authentication | Customer logs in successfully | Happy-path customer authentication works | `tests/ui/login.spec.ts` |
 | Catalog | Customer searches and filters products | Product discovery controls return expected results | `tests/ui/products.spec.ts` |
 | Cart | Customer adds a product to the cart | Cart state updates from product actions | `tests/ui/cart.spec.ts` |
-| Checkout | Customer completes checkout and sees confirmation | End-to-end order creation works from UI | `tests/ui/checkout.spec.ts` |
+| Checkout / order history | Customer completes checkout and finds the created order by ID, status, and subtotal | End-to-end order creation persists in customer history | `tests/ui/checkout.spec.ts` |
 | Checkout | Empty checkout fields show validation errors | Required customer details are enforced before order creation | `tests/ui/checkout.spec.ts` |
 | Admin | Admin updates a created order status | Admin workflow can manage real customer orders | `tests/ui/admin-orders.spec.ts` |
 | Accessibility | Login and products pages have no serious WCAG A/AA violations | Core pages keep a basic accessibility quality gate | `tests/ui/accessibility.spec.ts` |
@@ -154,7 +155,7 @@ risks.
 | Product catalog | Search and category filter | Product list and seed data validation | Uses stable product names as fixtures |
 | Cart | Add item and verify cart state | Not directly covered | Cart is browser-local state |
 | Checkout | Customer checkout confirmation and required-field validation | Order creation validates server-side pricing and bad product IDs | Dynamic address avoids duplicate-looking data |
-| Order history | Confirmation reads order ID and status | Read created order by ID with customer/admin and cross-customer authorization checks | Second-customer credentials are configured in CI and optional for local runs |
+| Order history | Freshly created order is verified by ID, status, and subtotal | Read created order by ID with customer/admin and cross-customer authorization checks | Assertions use the current test's order instead of old shared history |
 | Admin orders | Admin updates status and verifies persistence | Admin can read customer orders by ID | API admin status update tests are planned |
 | Accessibility | Login and products pages checked with axe-core | Not applicable | Transient toast notifications are excluded from page-level scans |
 
@@ -316,8 +317,7 @@ This repository is intentionally scoped as a focused automation framework. The
 next improvements would be:
 
 - keep monitoring reset-based runs for stability as more tests use seeded data;
-- add API coverage for admin order-status updates if the public endpoint supports it;
+- assess and add API coverage for admin order-status updates if the public
+  endpoint supports it;
 - keep `ARCHITECTURE.md` and `docs/DECISIONS.md` updated as the framework
   evolves;
-- expand order history assertions without making tests depend on old shared
-  data.

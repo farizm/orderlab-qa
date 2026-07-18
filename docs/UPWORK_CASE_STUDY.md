@@ -16,7 +16,8 @@ business risks without trying to automate every click in the application.
 
 The framework uses Playwright and TypeScript to combine browser and API checks:
 
-- customer login, product search, cart behavior, checkout validation, and order confirmation;
+- customer login, product search, cart behavior, checkout validation, and
+  created-order verification in customer history;
 - admin order-status updates;
 - API order creation, contracts, authorization, malformed payloads, and missing-resource handling;
 - lightweight accessibility checks on high-value pages;

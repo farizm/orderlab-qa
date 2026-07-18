@@ -98,6 +98,8 @@ Completed for Playwright `1.61.1`.
 
 ### Customer order-history depth
 
+Status: completed on 2026-07-18.
+
 Goal: strengthen the existing order workflow without redesigning the framework.
 
 Acceptance criteria:
@@ -107,6 +109,19 @@ Acceptance criteria:
 - avoid assertions against old shared order data;
 - keep current Page Objects and fixture patterns;
 - pass typecheck, focused tests, and GitHub Actions.
+
+### Next candidate: admin status API coverage
+
+Goal: determine whether the public API supports admin order-status updates and
+add a focused contract test only if that endpoint exists.
+
+Acceptance criteria:
+
+- confirm the public endpoint and authorization behavior before editing tests;
+- create a fresh order through existing API helpers;
+- update status with an admin token and verify persistence;
+- document an honest limitation if the public endpoint does not exist;
+- keep the current API client and contract patterns.
 
 ## Parking lot
 

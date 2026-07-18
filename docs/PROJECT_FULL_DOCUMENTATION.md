@@ -1074,14 +1074,13 @@ npm run report
 
 Логичные следующие шаги:
 
-1. Добавить более явный customer order history coverage на свежих данных.
-2. Добавить API-проверку admin status update, если публичный endpoint это
+1. Добавить API-проверку admin status update, если публичный endpoint это
    поддерживает.
-3. Рассматривать scheduled или multi-browser CI только при понятном риске,
+2. Рассматривать scheduled или multi-browser CI только при понятном риске,
    который они покрывают.
-4. Поддерживать README, architecture, status и CI evidence в актуальном
+3. Поддерживать README, architecture, status и CI evidence в актуальном
    состоянии.
-5. Добавить Allure только если HTML report перестанет хватать.
+4. Добавить Allure только если HTML report перестанет хватать.
 
 ## 20. Короткое объяснение для новичка
 

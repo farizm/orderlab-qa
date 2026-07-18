@@ -12,7 +12,8 @@ The suite focuses on the main user journeys:
 - customer login;
 - product search and filtering;
 - cart behavior;
-- checkout validation and order confirmation;
+- checkout validation, order confirmation, and customer order-history
+  persistence;
 - admin order status management;
 - product and order API behavior;
 - cross-user order authorization with a second demo customer;
@@ -40,7 +41,8 @@ Those can be added later if they support a clear testing goal.
 ### UI tests
 
 UI tests cover flows where browser behavior matters: login, catalog search,
-cart, checkout validation, checkout submission, and admin order updates.
+cart, checkout validation, checkout submission, customer order history, and
+admin order updates.
 
 UI tests use:
 
