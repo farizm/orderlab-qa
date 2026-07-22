@@ -17,7 +17,7 @@ completed and verified on 2026-07-18.
 - Verify status persistence only against a freshly created order.
 - Keep TypeScript typecheck, focused tests, and GitHub Actions green.
 
-## Latest evidence
+## Latest verification
 
 - Admin order-status API coverage added on 2026-07-18:
   - Lovable now exposes admin-only
@@ -42,10 +42,9 @@ completed and verified on 2026-07-18.
 - Full local Playwright suite passed on 2026-07-18 with 21 passed and 3
   expected skips for optional local secrets.
 - Documentation reconciled with the implemented framework on 2026-07-17:
-  - README and case study now link to the latest verified green CI run;
+  - README links to the latest verified green CI run;
   - architecture and test strategy describe the deployed reset endpoint;
   - roadmap no longer lists completed work as active;
-  - portfolio review instructions were removed from README.
 - Latest verified GitHub Actions run passed:
   `https://github.com/farizm/orderlab-qa/actions/runs/29176158639`
   - TypeScript typecheck passed.
@@ -71,8 +70,7 @@ completed and verified on 2026-07-18.
 - GitHub Actions is pre-wired with:
   - `TEST_API_BASE_URL=https://orderlab-playwright-target.lovable.app/api`
   - `TEST_RESET_TOKEN=${{ secrets.TEST_RESET_TOKEN }}`
-- Added `docs/LOVABLE_RESET_IMPLEMENTATION.md` with the exact Lovable prompt and
-  enablement checklist.
+- Added a reset endpoint contract and CI enablement checklist.
 - `npm run typecheck` passed locally after reset enablement docs and workflow
   wiring on 2026-06-25.
 - Lovable endpoint was reported as implemented:
@@ -110,11 +108,12 @@ completed and verified on 2026-07-18.
   - API tests passed with reset coverage enabled.
   - UI tests passed.
   - Job summaries and Playwright artifacts were uploaded.
-- README now includes an “Engineering decisions” section for technical review.
+- README now includes an “Engineering decisions” section documenting technical
+  trade-offs.
 - README reset documentation was updated to reflect that reset coverage is
   enabled and token-protected.
-- README wording was refined to focus on architecture trade-offs instead of
-  recruiter-facing talking points.
+- README wording was refined to focus on architecture trade-offs and operational
+  behavior.
 - Added `@axe-core/playwright`.
 - Added `tests/ui/accessibility.spec.ts`.
 - Added `npm run test:a11y`.
@@ -153,8 +152,8 @@ completed and verified on 2026-07-18.
   - UI tests passed.
 - GitHub currently shows a non-blocking `actions/upload-artifact@v5` Node 20
   deprecation annotation while forcing Node 24. The pipeline still passes.
-- Added `docs/PROJECT_FULL_DOCUMENTATION.md` with full beginner-friendly
-  documentation of structure, tools, methods, architecture, and commit history.
+- Added `docs/PROJECT_FULL_DOCUMENTATION.md` with full documentation of
+  structure, tools, methods, architecture, and commit history.
 - Renamed README title to “OrderLab Playwright Automation Framework”.
 - Removed job-search wording from README and main documentation.
 - Linked full documentation from README.
@@ -170,10 +169,10 @@ completed and verified on 2026-07-18.
   - API tests passed.
   - UI tests passed.
 - README intro was rewritten to focus on reducing manual regression effort,
-  catching release risks earlier, and providing failure evidence.
+  catching release risks earlier, and providing failure diagnostics.
 - Added a dedicated “Business value” section.
-- Adjusted review guidance and engineering decision wording to read like a real
-  QA automation deliverable.
+- Adjusted engineering decision wording to focus on business risk and framework
+  operation.
 - Removed stale README wording that described reset support and Playwright
   upgrade as future work.
 - Added optional second-customer environment variables:

@@ -3,7 +3,7 @@
 This roadmap keeps work focused. Only one active item should be in progress at
 a time.
 
-## Completed v0.1 proof
+## Completed v0.1 scope
 
 - Playwright + TypeScript project setup.
 - UI tests for login, product search/filtering, cart, checkout, and admin order
@@ -12,10 +12,11 @@ a time.
   invalid payloads, and contract checks.
 - Page Objects, fixtures, API clients, test data helpers, and factories.
 - GitHub Actions split into typecheck, smoke, API, and UI jobs.
-- CI artifacts for Playwright reports and failure evidence.
-- README, architecture, test strategy, debugging guide, and AI QA workflow docs.
+- CI artifacts for Playwright reports and failure diagnostics.
+- README, architecture, test strategy, debugging guide, and quality engineering
+  workflow docs.
 - Release checklist for merge/deploy quality gates.
-- Full beginner-friendly project documentation.
+- Full project structure and implementation documentation.
 - GitHub Secrets for demo passwords.
 - Opt-in test data reset contract and tests.
 - Lightweight axe-core accessibility smoke checks.
@@ -29,7 +30,7 @@ a time.
 
 Status: completed.
 
-Goal: make project guidance self-contained and not dependent on chat history.
+Goal: keep project guidance self-contained in version-controlled documentation.
 
 Acceptance criteria:
 
@@ -37,14 +38,14 @@ Acceptance criteria:
 - `docs/ROADMAP.md` lists completed and next work.
 - `docs/STATUS.md` shows the one active task and latest verification.
 - `docs/DECISIONS.md` records meaningful trade-offs.
-- `docs/LOVABLE_RESET_IMPLEMENTATION.md` explains the application-side reset
-  endpoint work.
+- `docs/TEST_DATA_RESET_CONTRACT.md` defines the reset endpoint behavior used by
+  the automation suite.
 
-### 2. CI reviewer summary
+### 2. CI execution summary
 
 Status: completed.
 
-Goal: make GitHub Actions easier to review like a professional SDET project.
+Goal: make GitHub Actions failures faster to classify and diagnose.
 
 Acceptance criteria:
 
@@ -69,11 +70,11 @@ Acceptance criteria:
 - GitHub Actions is already wired to read `TEST_RESET_TOKEN` from repository
   secrets.
 
-### 4. Senior-level reliability evidence
+### 4. Reliability operations
 
 Status: completed.
 
-Goal: show that the framework is not just written, but operated.
+Goal: define how the framework is verified, debugged, and maintained.
 
 Acceptance criteria:
 
@@ -86,7 +87,7 @@ Acceptance criteria:
 
 Status: completed.
 
-Goal: keep the automation runtime current enough for public technical review.
+Goal: keep the automation runtime patched and compatible with CI.
 
 Acceptance criteria:
 

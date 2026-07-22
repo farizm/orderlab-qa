@@ -70,7 +70,7 @@ OrderLab — это небольшое web-приложение для упра�
 ├── ARCHITECTURE.md
 ├── TEST_STRATEGY.md
 ├── DEBUGGING.md
-├── AI_QA_WORKFLOW.md
+├── QUALITY_ENGINEERING_WORKFLOW.md
 ├── playwright.config.ts
 ├── package.json
 ├── tsconfig.json
@@ -80,7 +80,6 @@ OrderLab — это небольшое web-приложение для упра�
 │   ├── STATUS.md
 │   ├── DECISIONS.md
 │   ├── TEST_DATA_RESET_CONTRACT.md
-│   ├── LOVABLE_RESET_IMPLEMENTATION.md
 │   └── PROJECT_FULL_DOCUMENTATION.md
 └── tests/
     ├── api/
@@ -144,20 +143,10 @@ README должен быть понятен человеку, который в�
 - что делать с browser install проблемами;
 - как читать CI artifacts.
 
-### `AI_QA_WORKFLOW.md`
+### `QUALITY_ENGINEERING_WORKFLOW.md`
 
-Документирует AI-assisted QA workflow.
-
-Идея не в том, что AI “магически написал проект”. Идея в том, что AI помогает:
-
-- разложить требования;
-- определить риски;
-- предложить сценарии;
-- сгенерировать черновик кода;
-- помочь с refactoring;
-- объяснить решения.
-
-Но важные решения должны быть понятны человеку.
+Документирует путь от требования и продуктового риска до автоматизированных
+проверок и CI execution.
 
 ### `docs/PROJECT.md`
 
@@ -183,7 +172,7 @@ README должен быть понятен человеку, который в�
 
 - active task;
 - acceptance criteria;
-- latest evidence;
+- latest verification results;
 - blockers;
 - next task.
 
@@ -218,12 +207,6 @@ POST /api/public/test/reset
 - восстановить predictable product seed data;
 - сделать CI runs стабильными;
 - не зависеть от мусора, оставленного предыдущими тестами.
-
-### `docs/LOVABLE_RESET_IMPLEMENTATION.md`
-
-Пошаговая инструкция для реализации reset endpoint в Lovable app.
-
-Этот файл нужен потому, что automation repo и app repo разделены.
 
 ### `playwright.config.ts`
 
@@ -686,14 +669,14 @@ CI сохраняет:
 - проверять форму API responses;
 - поймать breaking changes в response shape без тяжёлой schema tooling.
 
-### 10. `b978398` — AI QA workflow
+### 10. `b978398` — Quality engineering workflow
 
-Добавлен `AI_QA_WORKFLOW.md`.
+Добавлен документ процесса quality engineering.
 
 Зачем:
 
-- показать, как AI используется как помощник в QA workflow;
-- зафиксировать, что решения должны быть понятны человеку.
+- связать требования, риски, сценарии, уровень тестирования и реализацию;
+- зафиксировать критерии выбора автоматизированных проверок.
 
 ### 11. `91516d2` — Stronger SDET workflow
 
@@ -770,7 +753,7 @@ CI начал использовать Playwright Docker image.
 - меньше проблем со скачиванием browsers;
 - стабильнее GitHub Actions.
 
-### 18. `5b8c0a5` — CI evidence and debugging guide
+### 18. `5b8c0a5` — CI verification and debugging guide
 
 Добавлены:
 
@@ -781,7 +764,7 @@ CI начал использовать Playwright Docker image.
 Зачем:
 
 - легче расследовать failures;
-- есть публичное evidence, что CI реально работает.
+- зафиксирован успешный CI run.
 
 ### 19. `e4a3287` — API authorization coverage
 
@@ -828,7 +811,7 @@ CI начал использовать Playwright Docker image.
 - CI стал проще читать;
 - reset endpoint стал подключаемым через GitHub Secrets.
 
-### 22. `df2d945` — Green CI reset coverage evidence
+### 22. `df2d945` — Green CI reset coverage verification
 
 README/STATUS обновлены ссылкой на green run.
 
@@ -842,7 +825,7 @@ README/STATUS обновлены ссылкой на green run.
 
 Зачем:
 
-- быстро показать reader-у ключевые engineering choices.
+- собрать ключевые engineering choices в одном месте.
 
 ### 24. `1cac461` — Engineering decisions wording
 
@@ -850,7 +833,7 @@ README/STATUS обновлены ссылкой на green run.
 
 Зачем:
 
-- звучит как техническая документация, а не как рекламный текст.
+- название точно отражает содержание раздела.
 
 ### 25. `f592d1e` — Accessibility smoke coverage
 
@@ -863,10 +846,10 @@ README/STATUS обновлены ссылкой на green run.
 
 Зачем:
 
-- показать, что framework смотрит не только на happy-path clicks;
+- расширить coverage за пределы happy-path сценариев;
 - добавить lightweight accessibility quality gate.
 
-### 26. `19fe665` — Green accessibility CI evidence
+### 26. `19fe665` — Green accessibility CI verification
 
 README/STATUS обновлены ссылкой на green CI run с accessibility checks.
 
@@ -893,13 +876,13 @@ mcr.microsoft.com/playwright:v1.61.1-noble
 - `npm audit` показывал high severity advisory для старой версии;
 - framework должен поддерживаться как production-quality tooling.
 
-### 28. `0b625ab` — Green Playwright upgrade CI evidence
+### 28. `0b625ab` — Green Playwright upgrade CI verification
 
 README/STATUS обновлены ссылкой на green CI run после Playwright upgrade.
 
 Зачем:
 
-- доказать, что upgrade не сломал test suite.
+- проверить, что upgrade не сломал test suite.
 
 ## 14. Почему проект развивался именно так
 
@@ -1078,11 +1061,11 @@ npm run report
    контрактом допустимых статусов.
 2. Рассматривать scheduled или multi-browser CI только при понятном риске,
    который они покрывают.
-3. Поддерживать README, architecture, status и CI evidence в актуальном
+3. Поддерживать README, architecture, status и CI verification в актуальном
    состоянии.
 4. Добавить Allure только если HTML report перестанет хватать.
 
-## 20. Короткое объяснение для новичка
+## 20. Краткая модель системы
 
 Если совсем просто:
 

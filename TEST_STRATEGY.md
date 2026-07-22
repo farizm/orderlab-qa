@@ -1,9 +1,8 @@
 # Test Strategy
 
-This project tests a small demo order-management app from the point of view of a
-QA Automation / SDET framework. The goal is not to automate everything. The goal
-is to cover the most important risks with tests that are stable, readable, and
-easy to explain.
+This strategy covers the most important OrderLab release risks with tests that
+are stable, readable, and maintainable. It intentionally prioritizes risk
+coverage over raw test count.
 
 ## What we test
 
@@ -129,7 +128,8 @@ Every push and pull request runs split CI jobs:
 4. UI tests after smoke is green;
 5. HTML report and failure artifact upload per Playwright job.
 
-This gives reviewers proof that the project works from a clean checkout.
+This verifies the framework from a clean checkout and keeps failures isolated by
+test layer.
 
 The suite runs with one worker. That is intentional for v0.1 because the tests
 target a shared public demo app and public demo accounts. Serial execution is a
@@ -146,7 +146,7 @@ A test is acceptable when it:
 - does not depend on old shared order data;
 - uses stable locators;
 - passes locally and in CI;
-- is readable enough to explain in an interview.
+- is readable enough for another engineer to maintain and diagnose.
 
 ## Practical priorities
 

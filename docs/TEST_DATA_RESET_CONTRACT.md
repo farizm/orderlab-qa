@@ -4,7 +4,7 @@ This document defines the implemented test-only reset endpoint for the OrderLab
 demo app and the contract enforced by the automation suite.
 
 The endpoint is not a production business feature. It exists only to make
-automated tests deterministic and easy to explain.
+automated tests deterministic.
 
 ## Endpoint
 
@@ -80,39 +80,3 @@ TEST_RESET_TOKEN
 Both variables are configured in GitHub Actions, so the valid-token and
 missing-token checks run in CI. Local runs skip these two checks when the
 test-only token is intentionally unavailable.
-
-## Implementation prompt retained for reference
-
-Use this prompt in Lovable:
-
-```text
-Add a test-only API endpoint POST /api/test/reset.
-
-Purpose:
-Make the OrderLab demo app deterministic for Playwright automation.
-
-Security:
-- Require header x-test-token.
-- Token value must come from an environment variable TEST_RESET_TOKEN.
-- If token is missing or invalid, return 401 or 403.
-- Do not expose service role keys or private secrets to the client.
-
-Behavior:
-- Delete demo/test orders and related order_items.
-- Re-seed the predictable product catalog idempotently.
-- Keep demo customer/admin accounts usable.
-- Do not touch real customer data, payments, or production business logic.
-
-Response:
-Return JSON:
-{
-  "ok": true,
-  "ordersDeleted": number,
-  "productsSeeded": number
-}
-
-Testability:
-- Route should be reachable at /api/public/test/reset.
-- It should support CORS preflight if needed.
-- It should be safe to call multiple times.
-```

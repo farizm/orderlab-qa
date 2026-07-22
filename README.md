@@ -1,17 +1,13 @@
 # OrderLab QA Automation Framework
 
-<p align="center">
-  <img src="./docs/assets/upwork-cover.png" alt="Playwright QA Automation Framework for web applications" width="900">
-</p>
-
 [![Playwright CI](https://github.com/farizm/orderlab-qa/actions/workflows/playwright.yml/badge.svg)](https://github.com/farizm/orderlab-qa/actions/workflows/playwright.yml)
 
-Production-style QA automation framework for the
+Automated regression framework for the
 [OrderLab Demo](https://orderlab-playwright-target.lovable.app) web application.
 It protects critical customer and admin journeys through browser, API,
 accessibility, and CI-based checks.
 
-## What this demonstrates
+## Quality coverage
 
 - UI automation for login, product discovery, cart, checkout, customer order
   history, and admin order management.
@@ -19,39 +15,34 @@ accessibility, and CI-based checks.
 - Reusable Page Objects, fixtures, API clients, test-data factories, reports, screenshots, and traces.
 - A GitHub Actions quality gate split into typecheck, smoke, API, and UI jobs.
 
-## Evidence and portfolio material
-
-- [Latest verified green CI run](https://github.com/farizm/orderlab-qa/actions/runs/29176158639) with six downloadable test artifacts.
-- [Client-facing case study](./docs/UPWORK_CASE_STUDY.md) describing the problem, coverage, deliverables, and scope.
-- [Coverage map](./docs/assets/upwork-coverage-map.png) prepared for a portfolio gallery.
+## Project links
 
 Repository: <https://github.com/farizm/orderlab-qa>
 CI workflow: <https://github.com/farizm/orderlab-qa/actions/workflows/playwright.yml>
+Latest verified green CI run: <https://github.com/farizm/orderlab-qa/actions/runs/29176158639>
 
 Architecture notes: [ARCHITECTURE.md](./ARCHITECTURE.md)  
 Test strategy: [TEST_STRATEGY.md](./TEST_STRATEGY.md)  
-AI-assisted QA workflow: [AI_QA_WORKFLOW.md](./AI_QA_WORKFLOW.md)  
+Quality engineering workflow: [QUALITY_ENGINEERING_WORKFLOW.md](./QUALITY_ENGINEERING_WORKFLOW.md)
 Debugging guide: [DEBUGGING.md](./DEBUGGING.md)  
 Release checklist: [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md)  
 Full project documentation:
 [docs/PROJECT_FULL_DOCUMENTATION.md](./docs/PROJECT_FULL_DOCUMENTATION.md)  
 Test data reset contract: [docs/TEST_DATA_RESET_CONTRACT.md](./docs/TEST_DATA_RESET_CONTRACT.md)  
-Lovable reset implementation guide:
-[docs/LOVABLE_RESET_IMPLEMENTATION.md](./docs/LOVABLE_RESET_IMPLEMENTATION.md)
 
-## CI evidence
+## CI execution
 
 ![GitHub Actions green run](./docs/assets/github-actions-current-run.png)
 
-The verified green run shows the full pipeline passing from a clean GitHub
-Actions environment: TypeScript typecheck, smoke tests, API tests, UI tests, and
-artifact upload. The screenshot and run link both point to this repository.
+The latest verified run completed the full pipeline from a clean GitHub Actions
+environment: TypeScript typecheck, smoke tests, API tests, UI tests, and artifact
+upload.
 
 ## Business value
 
-This framework was built as if OrderLab needed a practical regression safety
-net from a single QA automation owner. The focus is on the workflows that would
-hurt the business most if they broke:
+This framework provides OrderLab with a practical regression safety net. Its
+scope prioritizes the workflows that would have the highest impact if they
+failed:
 
 - customers must be able to sign in, find products, add items to cart, and place
   orders;
@@ -61,7 +52,7 @@ hurt the business most if they broke:
 - customers must not be able to read another customer's order;
 - protected APIs must reject missing, invalid, or malformed requests;
 - test data must be resettable so CI runs are predictable;
-- failures must produce enough evidence for quick triage.
+- failures must include enough diagnostic context for quick triage.
 
 The suite is intentionally focused. It does not try to automate every possible
 click. It covers the release risks that would create the most manual retesting,
@@ -82,11 +73,11 @@ This section explains the main trade-offs behind the test architecture.
   demo app to known seeded data instead of relying on whatever previous runs
   created.
 - CI is split into typecheck, smoke, API, and UI jobs. This makes failures
-  easier to localize and gives reviewers clearer evidence.
+  easier to localize.
 - Tests run with one worker because the target is a shared public demo app with
   public demo accounts. Reliability matters more than speed here.
-- Failure artifacts are part of the debugging story: HTML reports, screenshots,
-  traces, and GitHub job summaries make failures reviewable without guessing.
+- Failure artifacts support debugging: HTML reports, screenshots, traces, and
+  GitHub job summaries provide the context needed for triage.
 - The framework is intentionally small. Maintainability and release confidence
   are prioritized over adding every possible tool.
 
@@ -251,9 +242,7 @@ TEST_API_BASE_URL=https://orderlab-playwright-target.lovable.app/api/public
 `TEST_RESET_TOKEN` is a test-only secret. Keep it in local `.env` and GitHub
 Actions Secrets, not in committed files. The reset endpoint contract is
 documented in
-[docs/TEST_DATA_RESET_CONTRACT.md](./docs/TEST_DATA_RESET_CONTRACT.md), and the
-application-side implementation notes are in
-[docs/LOVABLE_RESET_IMPLEMENTATION.md](./docs/LOVABLE_RESET_IMPLEMENTATION.md).
+[docs/TEST_DATA_RESET_CONTRACT.md](./docs/TEST_DATA_RESET_CONTRACT.md).
 
 `SECOND_CUSTOMER_EMAIL` and `SECOND_CUSTOMER_PASSWORD` are used for
 cross-customer authorization coverage. They let the API suite verify that one

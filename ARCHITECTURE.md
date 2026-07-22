@@ -1,15 +1,12 @@
 # OrderLab Automation Architecture
 
-This document explains the public automation design for the OrderLab project.
-It is written for interview and code-review discussion: what the suite
-tests, why it is structured this way, and what trade-offs are intentional.
+This document describes the OrderLab automation design, its boundaries, and the
+trade-offs behind the current implementation.
 
 ## Goal
 
-OrderLab is a demo order-management application used as a stable target for a
-Playwright + TypeScript automation framework.
-
-The automation project is designed to demonstrate:
+OrderLab is an order-management application used as a stable target for a
+Playwright + TypeScript regression framework. The framework provides:
 
 - maintainable UI automation;
 - API testing of core backend behavior;
@@ -19,8 +16,9 @@ The automation project is designed to demonstrate:
 - practical test data handling;
 - lightweight accessibility smoke coverage.
 
-The goal is not to imitate a large enterprise framework. The goal is a small,
-clear, reliable framework that can be explained in an interview.
+The architecture stays proportional to the current product scope. New layers
+are added only when they reduce duplication, improve reliability, or protect a
+defined release risk.
 
 ## High-level structure
 
@@ -83,10 +81,10 @@ Current authenticated fixtures:
 - `adminPage` logs in with the public demo admin and starts on the admin orders
   page.
 
-The project does not use persisted `storageState` yet. For this v0.1 framework,
-logging in through the UI keeps the setup explicit and interview-friendly. A
-future optimization could replace repeated UI login with generated storage state
-if test runtime becomes a real problem.
+The project does not use persisted `storageState` yet. Logging in through the UI
+keeps authentication setup explicit and easy to diagnose. Generated storage
+state can replace repeated UI login if authentication becomes a measurable
+runtime bottleneck.
 
 ## Test data strategy
 
@@ -147,9 +145,8 @@ documented.
 The suite includes a small axe-core smoke layer for key pages. These checks fail
 on serious or critical WCAG A/AA violations.
 
-The goal is not to replace a full accessibility review. The goal is to add a
-low-cost quality gate that catches obvious issues and demonstrates that
-accessibility is part of the test strategy.
+This automation does not replace a full accessibility review. It is a low-cost
+quality gate for detecting serious issues on critical pages early.
 
 Transient toast notifications are excluded from page-level scans because they
 are short-lived third-party UI elements. They can be covered with a separate
@@ -183,8 +180,8 @@ The API tests include lightweight contract assertions for product and order
 responses. These checks verify important fields, data types, arrays, and numeric
 values without adding a schema-validation dependency.
 
-This gives the suite a practical contract-testing signal while keeping the
-project small enough to explain clearly.
+This provides a practical contract-testing signal without introducing a schema
+framework that the current API surface does not require.
 
 ## CI and reporting
 
@@ -200,8 +197,8 @@ The pipeline is split into four jobs:
 4. each Playwright job writes a GitHub job summary and uploads its own HTML
    report plus failure artifacts such as traces and screenshots.
 
-The HTML report is useful for review because it gives visible proof of
-test execution, timings, retries, traces, and failure context.
+The HTML report records execution timings, retries, traces, and failure context
+for debugging and release decisions.
 
 ## Intentional trade-offs
 
@@ -219,8 +216,8 @@ Intentional choices:
 - no repository-owned Dockerfile or custom reporter; CI uses the official
   Playwright container and Playwright's built-in HTML reporting.
 
-These choices keep the project understandable for interviews and easy to extend
-later.
+These choices keep the framework maintainable and allow it to evolve with the
+application's risk profile.
 
 ## Next architecture improvements
 

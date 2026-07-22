@@ -1,9 +1,9 @@
 # Decisions
 
-This file records meaningful project decisions and trade-offs. It is meant to
-support interview explanation, not to document every small edit.
+This file records architecture decisions and trade-offs that affect reliability,
+maintenance, test scope, or CI operation. Routine edits are not recorded here.
 
-## 2026-06-25 — Keep the framework small and explainable
+## 2026-06-25 — Keep the framework small and maintainable
 
 Decision:
 
@@ -12,8 +12,8 @@ Decision:
 
 Reason:
 
-- The strongest signal for this stage is stable UI/API coverage, clean
-  structure, green CI, and clear documentation.
+- The current product risk is best served by stable UI/API coverage, clear
+  structure, green CI, and current documentation.
 
 Trade-off:
 
@@ -30,8 +30,8 @@ Decision:
 
 Reason:
 
-- API tests should be independent from UI login flow and easier to explain as a
-  separate test layer.
+- API tests should be independent from UI login and remain a separately
+  diagnosable test layer.
 
 Trade-off:
 
@@ -83,13 +83,12 @@ Decision:
 
 Reason:
 
-- Hiring managers and reviewers should be able to understand the CI signal
-  without reading raw logs first.
+- Engineers should be able to identify the failed quality gate without reading
+  raw logs first.
 
 Trade-off:
 
-- This does not add test coverage, but it improves the professional review
-  experience and makes the pipeline easier to debug.
+- This does not add test coverage, but it reduces pipeline triage time.
 
 ## 2026-06-25 — Pre-wire reset endpoint variables in CI
 
@@ -137,8 +136,8 @@ Decision:
 
 Reason:
 
-- Accessibility is a meaningful quality signal for an SDET framework, but the
-  first iteration should stay small and stable.
+- Accessibility is a product quality risk, and the first automated gate should
+  stay focused and stable.
 
 Trade-off:
 

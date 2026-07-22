@@ -1,10 +1,7 @@
 # Project
 
-OrderLab Playwright Automation is a public SDET / QA Automation framework for
-the OrderLab demo application.
-
-The project demonstrates a practical automation framework around a small order
-management app:
+OrderLab Playwright Automation is the regression framework for the OrderLab
+application. It includes:
 
 - Playwright with TypeScript;
 - Page Object Model for UI flows;
@@ -12,7 +9,7 @@ management app:
 - API tests with direct auth client usage;
 - stable selectors and `data-testid` contracts;
 - GitHub Actions CI with reports and artifacts;
-- clear documentation for interview review.
+- architecture, test strategy, debugging, and release documentation.
 
 ## Current scope
 
@@ -24,8 +21,8 @@ The automation repo targets:
 - product catalog, cart, checkout, order confirmation, order retrieval, and
   admin order status management.
 
-This is not a real business product. The app uses public demo fixtures only and
-must not contain real customer data, payment logic, or private credentials.
+The target is an isolated test application. It uses public fixtures only and
+must not contain real customer data, payment processing, or private credentials.
 
 ## Principles
 
@@ -36,8 +33,8 @@ must not contain real customer data, payment logic, or private credentials.
 - Keep abstractions small and useful.
 - Prepare data through API helpers where possible.
 - Keep CI green from a clean checkout.
-- Document meaningful trade-offs so the project is easy to discuss in
-  interviews.
+- Document meaningful trade-offs so future changes preserve the original
+  engineering intent.
 
 ## Current release state
 
@@ -48,7 +45,8 @@ The project has passed the original `v0.1` release gate:
 - GitHub Actions has a verified green run;
 - reports and artifacts are uploaded by CI;
 - `.env.example` documents required variables without private secrets;
-- README, architecture, test strategy, debugging, and AI workflow docs exist.
+- README, architecture, test strategy, debugging, and quality engineering
+  workflow docs exist.
 
-The current focus is improving the repo from strong `v0.1` automation proof
-toward a more mature SDET-style project without overengineering.
+The current focus is expanding risk coverage while preserving deterministic
+test data, clear ownership boundaries, and stable CI execution.
