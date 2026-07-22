@@ -20,10 +20,10 @@ The suite focuses on the main user journeys:
 - important negative cases such as invalid login, missing auth, unknown orders,
   and invalid product IDs.
 
-## What we do not test in v0.1
+## Out of scope
 
-This is a public demo app, not a production system. For v0.1 we intentionally do
-not cover:
+This is a public demo app, not a production system. The current suite does not
+cover:
 
 - real payments;
 - real customer data;
@@ -131,7 +131,7 @@ Every push and pull request runs split CI jobs:
 This verifies the framework from a clean checkout and keeps failures isolated by
 test layer.
 
-The suite runs with one worker. That is intentional for v0.1 because the tests
+The suite runs with one worker. That is intentional because the tests
 target a shared public demo app and public demo accounts. Serial execution is a
 small speed trade-off that reduces cross-test interference and keeps CI results
 repeatable.

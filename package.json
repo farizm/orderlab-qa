@@ -1,6 +1,6 @@
 {
   "name": "orderlab-qa",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Playwright regression framework for OrderLab UI and API workflows",
   "scripts": {

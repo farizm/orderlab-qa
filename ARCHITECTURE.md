@@ -88,7 +88,7 @@ runtime bottleneck.
 
 ## Test data strategy
 
-The current v0.1 suite uses public demo accounts and predictable seeded
+The current suite uses public demo accounts and predictable seeded
 products. Order-related tests create fresh orders during the test run instead of
 depending on old order history.
 
@@ -202,7 +202,7 @@ for debugging and release decisions.
 
 ## Intentional trade-offs
 
-For v0.1, reliability and readability are more important than feature count.
+Reliability and readability are more important than feature count.
 
 Intentional choices:
 

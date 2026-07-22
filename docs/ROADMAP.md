@@ -3,7 +3,7 @@
 This roadmap keeps work focused. Only one active item should be in progress at
 a time.
 
-## Completed v0.1 scope
+## Completed foundation
 
 - Playwright + TypeScript project setup.
 - UI tests for login, product search/filtering, cart, checkout, and admin order

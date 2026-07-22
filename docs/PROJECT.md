@@ -38,7 +38,7 @@ must not contain real customer data, payment processing, or private credentials.
 
 ## Current release state
 
-The project has passed the original `v0.1` release gate:
+The current release gate includes:
 
 - public app is reachable;
 - UI and API suites exist and pass;
